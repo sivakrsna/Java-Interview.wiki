@@ -111,6 +111,9 @@ The searched-for class definition existed when the currently executing class was
 
 **The difference between the two is that one is an Error and the other is an Exception. With NoClassDefFoundError is an Error**
 
+## Can we have an empty catch block?
+
+We can have an empty catch block but it’s the example of worst programming. We should never have empty catch block because if the exception is caught by that block, we will have no information about the exception and it wil be a nightmare to debug it. There should be at least a logging statement to log the exception details in console or log files.
 ## Java Exception Handling Best Practices
 
 Some of the best practices related to Java Exception Handling are:
