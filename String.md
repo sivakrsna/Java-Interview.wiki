@@ -14,6 +14,9 @@ If the instance fields include references to mutable objects, don't allow those 
 * Don't share references to the mutable objects. Never store references to external, mutable objects passed to the constructor; if necessary, create copies, and store references to the copies. Similarly, create copies of your internal mutable objects when necessary to avoid returning the originals in your methods.
 
 ## Why is String immutable in Java?
+Immutable means that once the constructor for an object has completed execution that instance can't be altered.
+
+This is useful as it means you can pass references to the object around, without worrying that someone else is going to change its contents. Especially when dealing with concurrency, there are no locking issues with objects that never change
 
 ### 1. Requirement of String Pool
 
@@ -95,3 +98,29 @@ true
 true
 true
 ````
+
+## String.valueOf() vs. Object.toString()
+
+According to the Java documentation, String.valueOf() returns:
+
+if the argument is null, then a string equal to "null"; otherwise, the value of obj.toString() is returned.
+So there shouldn't really be a difference except for an additional method invocation.
+
+Also, in case of Object#toString, if the instance is null, a NullPointerException will be thrown, so, arguably, it's less safe.
+
+## String, StringBuffer, and StringBuilder
+
+### Mutability Difference:
+
+String is immutable, if you try to alter their values, another object gets created, whereas StringBuffer and StringBuilder are mutable so they can change their values.
+
+### Thread-Safety Difference:
+
+The difference between StringBuffer and StringBuilder is that StringBuffer is thread-safe. So when the application needs to be run only in a single thread then it is better to use StringBuilder. StringBuilder is more efficient than StringBuffer.
+StringBuilder is faster than StringBuffer because it's not synchronized.
+
+### Situations:
+
+* If your string is not going to change use a String class because a String object is immutable.
+* If your string can change (example: lots of logic and operations in the construction of the string) and will only be accessed from a single thread, using a StringBuilder is good enough.
+* If your string can change, and will be accessed from multiple threads, use a StringBuffer because StringBuffer is synchronous so you have thread-safety.
