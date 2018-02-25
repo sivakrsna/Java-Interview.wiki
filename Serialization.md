@@ -145,7 +145,7 @@ Let's assume we want to create a class that performs an animation. I will not ac
 
 ##  Stop That Serialization!
 OK, we have seen quite a bit about the serialization process, now let's see some more. What if you create a class whose superclass is serializable but you do not want that new class to be serializable? You cannot unimplement an interface, so if your superclass does implement Serializable, your new class implements it, too (assuming both rules listed above are met). To stop the automatic serialization, you can once again use the private methods to just throw the NotSerializableException. Here is how that would be done:
-
+````
 10 private void writeObject(ObjectOutputStream out) throws IOException
 20 {
 30 throw new NotSerializableException("Not today!");
@@ -154,7 +154,7 @@ OK, we have seen quite a bit about the serialization process, now let's see some
 60 {
 70 throw new NotSerializableException("Not today!");
 80 }
-
+````
 Any attempt to write or read that object will now always result in the exception being thrown. Remember, since those methods are declared private, nobody could modify your code without the source code available to them -- no overriding of those methods would be allowed by Java.
 ## Version Control - serialVersionUID
  imagine you create a class, instantiate it, and write it out to an object stream. That flattened object sits in the file system for some time. Meanwhile, you update the class file, perhaps adding a new field. What happens when you try to read in the flattened object?
