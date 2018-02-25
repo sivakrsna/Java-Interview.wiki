@@ -175,10 +175,10 @@ The version control works great as long as the changes are compatible. Compatibl
 
 ## Externalizable 
 **create your own protocol** with the Externalizable interface. Instead of implementing the Serializable interface, you can implement Externalizable, which contains two methods:
-
+````
 public void writeExternal(ObjectOutput out) throws IOException;
 public void readExternal(ObjectInput in) throws IOException, ClassNotFoundException;
-
+````
 Just override those methods to provide your own protocol. Unlike the previous two serialization variations, nothing is provided for free here, though. That is, the protocol is entirely in your hands. Although it's the more difficult scenario, it's also the most controllable. 
 
 An **example situation** for that alternate type of serialization: read and write PDF files with a Java application. If you know how to write and read PDF (the sequence of bytes required), you could provide the PDF-specific protocol in the writeExternal and readExternal methods.
