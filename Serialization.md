@@ -166,6 +166,7 @@ Yes, but it takes a little code manipulation. The identifier that is part of all
 Here is an example of using serialver with a class called Baz:
 
 > serialver Baz
+
 > Baz: static final long serialVersionUID = 10275539472837495L;
 
 Simply copy the returned line with the version ID and paste it into your code. (On a Windows box, you can run that utility with the - show option to simplify the copy and paste procedure.) Now, if you make any changes to the Baz class file, just ensure that same version ID is specified and all will be well.
