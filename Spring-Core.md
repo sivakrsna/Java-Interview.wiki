@@ -19,6 +19,8 @@ Def : Dependency Injection was originally called Inversion of Control (IoC) beca
 
 Def : It is the principle where the control flow of a program is inverted: instead the programmer controls the flow of a program, the external sources (framework, services, other components) take control of it. As the name implies Inversion of control means now we have responsibility of container to create object as required.
 
+Inversion of Control is about getting freedom, more flexibility, and less dependency. When you are using a desktop computer, you are slaved (or say, controlled). You have to sit before a screen and look at it. Using keyboard to type and using mouse to navigate. And a bad written software can slave you even more. If you replaced your desktop with a laptop, then you somewhat inverted control. You can easily take it and move around. So now you can control where you are with your computer, instead of computer controlling it
+
 ## Application context
 In a Spring application, an application context loads bean definitions and wires them
 together. The Spring application context is fully responsible for the creation of and
