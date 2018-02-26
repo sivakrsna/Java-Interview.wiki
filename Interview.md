@@ -12,8 +12,44 @@
 * All properties private (use getters/setters)
 * A public no-argument constructor Implements Serializable.
 
-### Normal class
+#### Normal class
 * It is a java file(class) which may consist of public/private/default/protected variables and which may or may not extend or implement another java file(class).
+
+#### Random access
+You can access the element of an array directly by its index value Eg. Arrays, ArrayList 
+
+#### blank final
+A blank final variable in Java is a final variable that is not initialized during declaration.
+
+A blank final instance variable must be definitely assigned at the end of every constructor of the class in which it is declared; otherwise a compile-time error occurs.
+
+#### Static methods and variables
+Static methods and variables are defined as belonging to the class and not specifically to an instance.
+They are common to all instances, and are usually accessed through the class name rather than a
+specific instance.
+
+#### Generics
+Generics are also known as parameterized types. When you use generics with the collections classes, the compiler is being informed to restrict the collection to allow only certain types to be contained.
+
+#### 
+
+## JSP
+
+#### Implicit Objects
+JSP Implicit Objects are the Java objects that the JSP Container makes available to developers in each page and developer can call them directly without being explicitly declared. JSP Implicit Objects are also called pre-defined variables.
+
+JSP supports nine Implicit Objects which are listed below:
+* request : This is the HttpServletRequest object associated with the request.
+* response : This is the HttpServletResponse object associated with the response to the client.
+* out : This is the PrintWriter object used to write any data to buffer. 
+* session : This is the HttpSession object associated with the request.
+* application : This is the ServletContext object associated with application context.
+* config : This is the ServletConfig object associated with the page.
+* pageContext : This encapsulates use of server-specific features like higher performance 
+
+JspWriters.
+* page : This is simply a synonym for this, and is used to call the methods defined by the translated servlet class.
+* Exception : The Exception object allows the exception data to be accessed by designated JSP.
 
 ## Spring
 
@@ -50,3 +86,8 @@ The container is at the core of the Spring Framework. Spring's container uses
 dependency injection (DI) to manage the components that make up an application.
 This includes creating associations between collaborating components. As such, these
 objects are cleaner and easier to understand, support reuse, and are easy to unit test.
+
+### Microservices
+The microservice architectural style is an approach to developing a single application as a suite of small services, each running in its own process and communicating with lightweight mechanisms, often an HTTP resource API.
+
+These services are built around business capabilities and independently deploy-able by fully automated deployment machinery. There is a bare minimum of centralized management of these services, which may be written in different programming languages and use different data storage technologies.
