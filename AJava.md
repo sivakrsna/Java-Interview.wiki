@@ -82,7 +82,8 @@ Static class
 > main method is static since it must be be accessible for an application to run before any instantiation takes place.
 
 ### Final
-final keyword is used in several different contexts to define an entity which cannot later be changed.
+Final is used to apply restrictions on class, method and variable.
+Final keyword is used in several different contexts to define an entity which cannot later be changed.
 * A final class cannot be subclassed. This is done for reasons of security and efficiency. Accordingly, many of the Java standard library classes are final, for example java.lang.System and java.lang.String. All methods in a final class are implicitly final.
 * A final method can't be overridden by subclasses. This is used to prevent unexpected behavior from a subclass altering a method that may be crucial to the function or consistency of the class.
 * A final variable can only be initialized once, either via an initializer or an assignment statement. It does not need to be initialized at the point of declaration: this is called a blank final variable. A blank final instance variable of a class must be definitely assigned at the end of every constructor of the class in which it is declared; similarly, a blank final static variable must be definitely assigned in a static initializer of the class in which it is declared; otherwise, a compile-time error occurs in both cases.
