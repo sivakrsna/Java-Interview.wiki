@@ -49,7 +49,7 @@ The ability to inspect the code in the system and see object types is not reflec
 * A comparator object is capable of comparing two different objects. The class is not comparing its instances, but some other class’s instances. This comparator class must implement the java.util.Comparator interface
 * Implementing Comparator means "I can compare two other objects." This is typically useful when there are multiple ways of comparing two instances of a type - e.g. you could compare people by age, name etc.
 
-## Static
+### Static
 The static keyword can be used in 4 scenarios
 static variables
 static methods
@@ -81,7 +81,7 @@ Static class
 **Side note**
 > main method is static since it must be be accessible for an application to run before any instantiation takes place.
 
-## Final
+### Final
 final keyword is used in several different contexts to define an entity which cannot later be changed.
 * A final class cannot be subclassed. This is done for reasons of security and efficiency. Accordingly, many of the Java standard library classes are final, for example java.lang.System and java.lang.String. All methods in a final class are implicitly final.
 * A final method can't be overridden by subclasses. This is used to prevent unexpected behavior from a subclass altering a method that may be crucial to the function or consistency of the class.
@@ -90,3 +90,30 @@ final keyword is used in several different contexts to define an entity which ca
 **Note: If the variable is a reference, this means that the variable cannot be re-bound to reference another object. But the object that it references is still mutable, if it was originally mutable.**
 
 When an anonymous inner class is defined within the body of a method, all variables declared final in the scope of that method are accessible from within the inner class. Once it has been assigned, the value of the final variable cannot change.
+
+### Different ways to create objects in Java
+
+There are four different ways (I really don’t know is there a fifth way to do this) to create objects in java:
+
+1. Using new keyword
+This is the most common way to create an object in java. I read somewhere that almost 99% of objects are created in this way.
+
+> MyObject object = new MyObject();
+
+2. Using Class.forName()
+If we know the name of the class & if it has a public default constructor we can create an object in this way.
+
+> MyObject object = (MyObject) Class.forName("subin.rnd.MyObject").newInstance();
+
+3. Using clone()
+The clone() can be used to create a copy of an existing object.
+````
+MyObject anotherObject = new MyObject(); 
+MyObject object = anotherObject.clone();
+````
+4. Using object deserialization
+Object deserialization is nothing but creating an object from its serialized form.
+````
+ObjectInputStream inStream = new ObjectInputStream(anInputStream ); 
+MyObject object = (MyObject) inStream.readObject();
+````
