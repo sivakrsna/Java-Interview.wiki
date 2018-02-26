@@ -68,3 +68,21 @@ Similarities
 **Finalize** 
 * Finalize is called by Garbage collection thread just before collecting eligible objects to perform clean up processing. * This is the last chance for object to perform any clean-up but since it’s not guaranteed that whether finalize () will be called, its bad practice to keep resource till finalize call. 
 * Finalize is a method.
+
+## String vs StringBuffer vs StringBuilder
+
+* String is immutable whereas StringBuffer and StringBuider are mutable classes.
+* StringBuffer is thread safe and synchronized whereas StringBuilder is not, thats why StringBuilder is more faster than StringBuffer.
+* String concat + operator internally uses StringBuffer or StringBuilder class.
+* For String manipulations in non-multi threaded environment, we should use StringBuilder else use StringBuffer class.
+
+**Mutability Difference**
+String is immutable, if you try to alter their values, another object gets created, whereas StringBuffer and StringBuilder are mutable so they can change their values.
+
+**Thread-Safety Difference**
+The difference between StringBuffer and StringBuilder is that StringBuffer is thread-safe. So when the application needs to be run only in a single thread then it is better to use StringBuilder. StringBuilder is more efficient than StringBuffer.
+
+**Situations**
+* If your string is not going to change use a String class because a String object is immutable.
+* If your string can change (example: lots of logic and operations in the construction of the string) and will only be accessed from a single thread, using a StringBuilder is good enough.
+* If your string can change, and will be accessed from multiple threads, use a StringBuffer because StringBuffer is synchronous so you have thread-safety.
