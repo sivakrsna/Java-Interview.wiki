@@ -51,4 +51,5 @@
 
 - Abstraction focus on _what the object_ does instead of _how it does_
 - Shows only relevant data and hide unnecessary details of an object from the user
+
 **Abstraction is details hiding(implementation hiding) while Encapsulation is data hiding(Information hiding)**
