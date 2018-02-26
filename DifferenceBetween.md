@@ -51,3 +51,20 @@ Similarities
 2. Thread safety : HashSet, TreeSet and LinkedHashSet are not thread-safe, if you use them in multi-threading environment where at least one Thread modifies Set you need to externally synchronize them.
 3. Fail-Fast Iterator : Iterator returned by TreeSet, LinkedHashSet and HashSet are fail-fast Iterator. i.e. If Iterator is modified after its creation by any way other than Iterators remove() method, it will throw ConcurrentModificationException with best of effort. read more about fail-fast vs fail-safe Iterator here
 ![](http://javaconceptoftheday.com/wp-content/uploads/2015/01/HashSetVsLinkedHashSetVsTreeSet.png?x70034)
+
+## final, finally and finalize
+1. Final 
+• Final is used to apply restrictions on class, method and variable. 
+• Final class can't be inherited, final method can't be overridden and final variable value can't be changed. 
+• Final variables are initialized at the time of creation except in case of blank final variable which is initialized in Constructor. 
+• Final is a keyword.
+
+2. Finally 
+• Finally is used for exception handling along with try and catch. 
+• It will be executed whether exception is handled or not. 
+• This block is used to close the resources like database connection, I/O resources. 
+• Finally is a block.
+
+3. Finalize 
+• Finalize is called by Garbage collection thread just before collecting eligible objects to perform clean up processing. • This is the last chance for object to perform any clean-up but since it’s not guaranteed that whether finalize () will be called, its bad practice to keep resource till finalize call. 
+• Finalize is a method.
