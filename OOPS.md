@@ -70,6 +70,27 @@ other code defined outside the wrapper.
 
 **Testing code is easy**: Encapsulated code is easy to test for unit testing.
 
+### Polymorphism
+* Polymorphism in java is a concept by which we can perform a single action by different ways.
+* It is feature that allows us to perform a single action in different ways. 
+* Polymorphism means more than one form, same object performing different operations according to the requirement.
+* Polymorphism describes a pattern in object oriented programming in which classes have different functionality while sharing a common interface.
+[Example](https://stackoverflow.com/questions/154577/polymorphism-vs-overriding-vs-overloading)
+
+There are two types of polymorphism in java:
+1. Static binding/Compile-Time binding/Early binding/Method overloading.(in same class)
+2. Dynamic binding/Run-Time binding/Late binding/Method overriding.(in different classes)
+
+_Static binding_ is a binding which happens during compilation. It is also called early binding because binding happens before a program actually runs.
+
+>Method overloading means having two or more methods in the same class with the same name but different arguments.
+
+_Dynamic binding_ is a binding which happens during run time. It is also called late binding because binding happens when program actually is running.
+
+>Method overriding means having two methods with the same arguments, but different implementations.
+
+**In Java to achieve polymorphism a super class reference variable can hold the sub class object.**
+
 ### Inheritence
 Inheritance is the process by which one object acquires the properties of another object.
 
@@ -98,21 +119,4 @@ _Superclass can only be one_: A superclass can have any number of subclasses. Bu
 _Inheriting Constructors_: A subclass inherits all the members (fields, methods, and nested classes) from its superclass. Constructors are not members, so they are not inherited by subclasses, but the constructor of the superclass can be invoked from the subclass.
 
 _Private member inheritance_: A subclass does not inherit the private members of its parent class. However, if the superclass has public or protected methods(like getters and setters) for accessing its private fields, these can also be used by the subclass.
-
-### Polymorphism
-* Polymorphism in java is a concept by which we can perform a single action by different ways.
-* It is feature that allows us to perform a single action in different ways. 
-* Polymorphism means more than one form, same object performing different operations according to the requirement.
-* Polymorphism describes a pattern in object oriented programming in which classes have different functionality while sharing a common interface.
-[Example](https://stackoverflow.com/questions/154577/polymorphism-vs-overriding-vs-overloading)
-
-There are two types of polymorphism in java:
-1. Static Polymorphism also known as compile time polymorphism (Method overriding)
-2. Dynamic Polymorphism also known as runtime polymorphism (Method overloading)
-
->Method overloading means writing two or more methods in the same class by using same method name, but the passing parameters is different.
-
->Method overriding means we use the method names in the different classes,that means parent class method is used in the child class.
-
-**In Java to achieve polymorphism a super class reference variable can hold the sub class object.**
 
