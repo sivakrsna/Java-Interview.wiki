@@ -81,13 +81,24 @@ There are two types of polymorphism in java:
 1. Static binding/Compile-Time binding/Early binding/Method overloading.(in same class)
 2. Dynamic binding/Run-Time binding/Late binding/Method overriding.(in different classes)
 
+#### Static binding
 _Static binding_ is a binding which happens during compilation. It is also called early binding because binding happens before a program actually runs.
 
 >Method overloading means having two or more methods in the same class with the same name but different arguments.
 
+#### Dynamic binding
 _Dynamic binding_ is a binding which happens during run time. It is also called late binding because binding happens when program actually is running.
 
 >Method overriding means having two methods with the same arguments, but different implementations.
+
+Method Overriding in Java is the best example for Runtime Polymorphism. In this type of Polymorphism the Parent class reference can hold object of Parent class or any sub class(Child class) of Parent. This technique is called as Dynamic Method Dispatch
+````
+//Assigning Parent class Object to Parent class reference
+Parent p = new Parent();
+//Assigning Child class Object to Parent class reference
+Parent p = new Child();
+````
+_Dynamic Method Dispatch_ is a technique in which the overridden method to call is resolved at the run-time rather than at compile time. 
 
 **In Java to achieve polymorphism a super class reference variable can hold the sub class object.**
 
