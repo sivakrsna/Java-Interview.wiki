@@ -54,3 +54,27 @@ Actually the value we insert in HashSet acts as key to the map Object and for it
 * Fail-fast iterators throw ConcurrentModificationException on a best-effort basis.
 * This implementation is not synchronized.
 >  Set s = Collections.synchronizedSet(new LinkedHashSet(...));
+
+**HashSet is much faster than TreeSet (constant-time versus log-time for most operations) but offers no ordering guarantees. If you need to use the operations in the SortedSet interface, or if value-ordered iteration is required, use TreeSet; otherwise, use HashSet. It's a fair bet that you'll end up using HashSet most of the time.**
+
+## Special-Purpose Set Implementations
+1. EnumSet
+2. CopyOnWriteArraySet
+
+### EnumSet
+* EnumSet is a high-performance Set implementation for enum types. 
+* All of the members of an enum set must be of the same enum type. 
+For example, given the enum declaration for the days of the week, you can iterate over the weekdays. The EnumSet class provides a static factory that makes it easy.
+````
+    for (Day d : EnumSet.range(Day.MONDAY, Day.FRIDAY))
+        System.out.println(d);
+````
+Enum sets also provide a rich, typesafe replacement for traditional bit flags.
+````
+    EnumSet.of(Style.BOLD, Style.ITALIC)
+````
+
+### CopyOnWriteArraySet
+* CopyOnWriteArraySet is a Set implementation backed up by a copy-on-write array. 
+* All mutative operations, such as add, set, and remove, are implemented by making a new copy of the array; no locking is ever required. 
+* Even iteration may safely proceed concurrently with element insertion and deletion.
