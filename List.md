@@ -19,6 +19,7 @@
 * Allows all elements, including null
 * The size, isEmpty, get, set, iterator, and listIterator operations run in constant time.
 * Adding n elements requires O(n) time
+* It can take advantage of System.arraycopy when it has to move multiple elements at the same time. 
 * This implementation is not synchronized
 > List list = Collections.synchronizedList(new ArrayList(...));
 * Fail-fast iterators throw ConcurrentModificationException
@@ -27,6 +28,20 @@
 ### Usage
 * If you frequently add elements to the beginning of the List or iterate over the List to delete elements from its interior, you should consider using LinkedList
 * You pay a big price in performance. Positional access requires linear-time in a LinkedList and constant-time in an ArrayList.
+
+### LinkedList
+* Doubly-linked list implementation of the List and Deque interfaces.
+* Permits all elements (including null).
+* This implementation is not synchronized.
+> List list = Collections.synchronizedList(new LinkedList(...));
+* Fail-fast iterators throw ConcurrentModificationException on a best-effort basis. 
+
+## ArrayList vs	LinkedList
+1) ArrayList internally uses dynamic array to store the elements.	LinkedList internally uses doubly linked list to store the elements.
+2) Manipulation with ArrayList is slow because it internally uses array. If any element is removed from the array, all the bits are shifted in memory.	Manipulation with LinkedList is faster than ArrayList because it uses doubly linked list so no bit shifting is required in memory.
+3) ArrayList class can act as a list only because it implements List only.	LinkedList class can act as a list and queue both because it implements List and Deque interfaces.
+4) ArrayList is better for storing and accessing data.	LinkedList is better for manipulating data.
+![](http://image.slidesharecdn.com/linkedlist-130914084342-phpapp02/95/linked-list-2-638.jpg?cb=1379149448)
 
 ### Special-Purpose List Implementations
 1. CopyOnWriteArrayList
