@@ -76,5 +76,7 @@ Enum sets also provide a rich, typesafe replacement for traditional bit flags.
 
 ### CopyOnWriteArraySet
 * CopyOnWriteArraySet is a Set implementation backed up by a copy-on-write array. 
+* It is thread-safe.
 * All mutative operations, such as add, set, and remove, are implemented by making a new copy of the array; no locking is ever required. 
 * Even iteration may safely proceed concurrently with element insertion and deletion.
+* It is best suited for applications in which set sizes generally stay small, read-only operations vastly outnumber mutative operations, and you need to prevent interference among threads during traversal.
