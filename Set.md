@@ -80,3 +80,27 @@ Enum sets also provide a rich, typesafe replacement for traditional bit flags.
 * All mutative operations, such as add, set, and remove, are implemented by making a new copy of the array; no locking is ever required. 
 * Even iteration may safely proceed concurrently with element insertion and deletion.
 * It is best suited for applications in which set sizes generally stay small, read-only operations vastly outnumber mutative operations, and you need to prevent interference among threads during traversal.
+
+## HashSet Vs TreeSet Vs LinkedHashSet
+**Performance and Speed** : First difference between them comes in terms of speed. HashSet is fastest, LinkedHashSet is second on performance or almost similar to HashSet but TreeSet is bit slower because of sorting operation it needs to perform on each insertion. TreeSet provides guaranteed O(log(n)) time for common operations like add, remove and contains, while HashSet and LinkedHashSet offer constant time performance e.g. O(1) for add, contains and remove given hash function uniformly distribute elements in bucket.
+
+**Ordering** : HashSet does not maintain any order while LinkedHashSet maintains insertion order of elements much like List interface and TreeSet maintains sorting order or elements.
+
+**Internal Implementation** : HashSet is backed by an HashMap instance, LinkedHashSet is implemented using HashSet and LinkedList while TreeSet is backed up by NavigableMap in Java and by default it uses TreeMap.
+
+**null** : Both HashSet and LinkedHashSet allows null but TreeSet doesn't allow null but TreeSet doesn't allow null and throw java.lang.NullPointerException when you will insert null into TreeSet. Since TreeSet uses compareTo() method of respective elements to compare them which throws NullPointerException while comparing with null, here is an example:
+````
+TreeSet cities
+Exception in thread "main" java.lang.NullPointerException
+        at java.lang.String.compareTo(String.java:1167)
+        at java.lang.String.compareTo(String.java:92)
+        at java.util.TreeMap.put(TreeMap.java:545)
+        at java.util.TreeSet.add(TreeSet.java:238)
+````
+**Comparison** : HashSet and LinkedHashSet uses equals() method in Java for comparison but TreeSet uses compareTo() method for maintaining ordering. That's why compareTo() should be consistent to equals in Java. failing to do so break general contact of Set interface i.e. it can permit duplicates.
+
+Similarities
+1. Duplicates : All three implements Set interface means they are not allowed to store duplicates.
+2. Thread safety : HashSet, TreeSet and LinkedHashSet are not thread-safe, if you use them in multi-threading environment where at least one Thread modifies Set you need to externally synchronize them.
+3. Fail-Fast Iterator : Iterator returned by TreeSet, LinkedHashSet and HashSet are fail-fast Iterator. i.e. If Iterator is modified after its creation by any way other than Iterators remove() method, it will throw ConcurrentModificationException with best of effort. read more about fail-fast vs fail-safe Iterator here
+![](http://javaconceptoftheday.com/wp-content/uploads/2015/01/HashSetVsLinkedHashSetVsTreeSet.png?x70034)
