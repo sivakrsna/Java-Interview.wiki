@@ -1,3 +1,4 @@
+## List
 * A List is an ordered collection, also known as a sequence. **List is in interface**
 * Lists may contain duplicate elements.
 * They typically allow multiple null elements
