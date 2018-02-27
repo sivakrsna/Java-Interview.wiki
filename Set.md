@@ -22,9 +22,10 @@
 * The return values of navigation methods may be ambiguous in implementations that permit null elements. However, even in this case the result can be disambiguated by checking contains(null). To avoid such issues, implementations of this interface are encouraged to not permit insertion of null elements.
 
 ## HashSet
-* This class implements the Set interface, backed by a hash table (actually a HashMap instance)
+* Duplicate values are not allowed, Contains unique elements only.
 * It makes no guarantees as to the iteration order of the set; in particular
 * This class permits the null element.
+* This class implements the Set interface, backed by a hash table (actually a HashMap instance)
 * That this implementation is not synchronized. 
 > Set s = Collections.synchronizedSet(new HashSet(...));
 
@@ -33,4 +34,23 @@ All the classes of Set interface internally backed up by Map. HashSet uses HashM
 Actually the value we insert in HashSet acts as key to the map Object and for its value java uses a constant variable. So in key-value pair all the keys will have same value.
 
 ## TreeSet
+* Elements are sorted by keys.
+* TreeSet implements the SortedSet interface 
+* Duplicate values are not allowed, Contains unique elements only 
+* TreeSet does not preserve the insertion order of elements
+* The elements are ordered using their natural ordering, or by a Comparator provided at set creation time, depending on which constructor is used.
+* This implementation provides guaranteed log(n) time cost for the basic operations (add, remove and contains).
+* Note that the ordering maintained by a set (whether or not an explicit comparator is provided) must be _consistent with equals_ if it is to correctly implement the Set interface.
+* Fail-fast iterators throw ConcurrentModificationException on a best-effort basis.
+* This implementation is not synchronized.
+> SortedSet s = Collections.synchronizedSortedSet(new TreeSet(...));
+
 ## LinkedHashSet
+* Maintains insertion order.
+* Duplicate values are not allowed, Contains unique elements only 
+* Hash table and linked list implementation of the Set interface.
+* This implementation differs from HashSet in that it maintains a doubly-linked list running through all of its entries.
+* This linked list defines the iteration ordering, which is the order in which elements were inserted into the set (insertion-order). 
+* Fail-fast iterators throw ConcurrentModificationException on a best-effort basis.
+* This implementation is not synchronized.
+>  Set s = Collections.synchronizedSet(new LinkedHashSet(...));
