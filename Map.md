@@ -33,6 +33,14 @@
 * Duplicate values are not allowed, Contains unique elements only
 * Hash table and linked list implementation of the Map interface
 
+## HashMap vs. TreeMap vs. HashTable vs. LinkedHashMap
+* HashMap is implemented as a hash table, and there is no ordering on keys or values. 
+* TreeMap is implemented based on red-black tree structure, and it is ordered by the key. 
+* LinkedHashMap preserves the insertion order
+* Hashtable is synchronized, in contrast to HashMap. 
+
+![](http://tdkhiem.com/wp-content/uploads/2017/04/Difference-between-HashMap-TreeMap-LinkedHashMap-and-hashtable-in-Java.png)
+
 ### Special-Purpose Map Implementations
 1. EnumMap
 2. WeakHashMap
