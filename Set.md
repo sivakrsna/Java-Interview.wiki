@@ -11,7 +11,7 @@
 3. LinkedHashSet
 
 ### SortedSet
-* A Set that further provides a total ordering on its elements. The elements are ordered using their natural ordering, or by a Comparator typically provided at sorted set creation time.
+* A SortedSet is a Set that maintains its elements in ascending order. The elements are ordered using their natural ordering, or by a Comparator typically provided at sorted set creation time.
 * All elements inserted into a sorted set must implement the Comparable interface
 * Furthermore, all such elements must be mutually comparable: e1.compareTo(e2) (or comparator.compare(e1, e2)) must not throw a ClassCastException for any elements e1 and e2 in the sorted set.
 
