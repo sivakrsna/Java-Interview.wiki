@@ -47,7 +47,9 @@
 ### Special-Purpose List Implementations
 1. CopyOnWriteArrayList
 * It is a List implementation backed up by a copy-on-write array.
+* A thread-safe variant of ArrayList in which all mutative operations (add, set, and so on) are implemented by making a fresh copy of the underlying array.
 * No synchronization is necessary, even during iteration, and iterators are guaranteed never to throw ConcurrentModificationException. 
+* All elements are permitted, including null.
 
 > "Copy on write" means more or less what it sounds like: everyone has a single shared copy of the same data until it's written, and then a copy is made. Usually, copy-on-write is used to resolve concurrency sorts of problems. In ZFS, for example, data blocks on disk are allocated copy-on-write; as long as there are no changes, you keep the original blocks; a change changed only the affected blocks. This means the minimum number of new blocks are allocated.
 
