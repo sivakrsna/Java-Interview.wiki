@@ -23,6 +23,17 @@ A blank final variable in Java is a final variable that is not initialized durin
 
 A blank final instance variable must be definitely assigned at the end of every constructor of the class in which it is declared; otherwise a compile-time error occurs.
 
+This is useful to create immutable objects:
+````
+public class Bla {
+    private final Color color;
+
+    public Bla(Color c) {this.color = c};
+
+}
+````
+Bla is immutable (once created, it can't change because color is final). But you can still create various Blas by constructing them with various colors.
+
 #### Static methods and variables
 Static methods and variables are defined as belonging to the class and not specifically to an instance.
 They are common to all instances, and are usually accessed through the class name rather than a
