@@ -8,7 +8,6 @@ The contract between equals() and hashCode() is:
 1) If two objects are equal, then they must have the same hash code.
 2) If two objects have the same hash code, they may or may not be equal.
 
-Eg.
 ````
 MyClass first = new MyClass("a","first");
 MyClass second = new MyClass("a","second");
@@ -23,3 +22,8 @@ Although it is not necessary to override equals() if we override hashCode(), let
 If you only override hashCode then when you call myMap.put(first,someValue) it takes first, calculates its hashCode and stores it in a given bucket. Then when you call myMap.put(second,someOtherValue) it should replace first with second as per the Map Documentation because they are equal (according to the business requirement).
 
 But the problem is that equals was not redefined, so when the map hashes second and iterates through the bucket looking if there is an object k such that second.equals(k) is true it won't find any as second.equals(first) will be false.
+
+### Hashing retrieval is a two-step process.
+
+Find the right bucket (using hashCode())
+Search the bucket for the right element (using equals() )
