@@ -129,3 +129,9 @@ Object deserialization is nothing but creating an object from its serialized for
 ObjectInputStream inStream = new ObjectInputStream(anInputStream ); 
 MyObject object = (MyObject) inStream.readObject();
 ````
+5. Using newInstance() method of Constructor class 
+There is one newInstance() method in the java.lang.reflect.Constructor class which we can use to create objects.
+````
+Constructor<Employee> constructor = Employee.class.getConstructor();
+Employee emp3 = constructor.newInstance();
+````
