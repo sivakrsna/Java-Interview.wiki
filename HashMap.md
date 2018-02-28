@@ -25,5 +25,5 @@ But the problem is that equals was not redefined, so when the map hashes second 
 
 ### Hashing retrieval is a two-step process.
 
-Find the right bucket (using hashCode())
-Search the bucket for the right element (using equals() )
+1. Find the right bucket (using hashCode())
+2. Search the bucket for the right element (using equals() )
