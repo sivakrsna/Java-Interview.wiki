@@ -1,4 +1,4 @@
-##AOP
+## AOP
 * In software development, functions that span multiple points of an application are
 called cross-cutting concerns.
 * Typically, these cross-cutting concerns are conceptually
@@ -58,5 +58,16 @@ before and after the advised method is invoked.
 			pointcut="execution(** concert.Performance.perform(..))"
 			method="demandRefund"/>
 	</aop:aspect>
+</aop:config>
+
+<aop:config>
+  <aop:aspect ref="audience">
+  <aop:pointcut
+    id="performance" **this pointcut bean id can be used in above example as pointcut-ref**
+    expression="execution(** concert.Performance.perform(..))" />
+  <aop:around
+    pointcut-ref="performance"
+    method="watchPerformance"/>
+  </aop:aspect>
 </aop:config>
 ````
