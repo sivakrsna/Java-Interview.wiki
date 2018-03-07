@@ -70,3 +70,10 @@
 * This implementation never blocks when performing retrievals and allows the client to select the concurrency level for updates. 
 * It is intended as a drop-in replacement for Hashtable: in addition to implementing ConcurrentMap, it supports all the legacy methods peculiar to Hashtable. 
 * Again, if you don't need the legacy operations, be careful to manipulate it with the ConcurrentMap interface.
+
+#### ConcurrentHashMap vs HashTable 
+ConcurrentHashMap uses multiple buckets to store data. This avoids read locks and greatly improves performance over a HashTable. Both are thread safe, but there are obvious performance wins with ConcurrentHashMap.
+
+When you read from a ConcurrentHashMap using get(), there are no locks, contrary to the HashTable for which all operations are simply synchronized. HashTable was released in old versions of Java whereas ConcurrentHashMap is a java 5+ thing.
+
+**Hashtable locks the object, while ConcurrentHashMap locks only the bucket**
