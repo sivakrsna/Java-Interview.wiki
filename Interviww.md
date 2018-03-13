@@ -135,3 +135,13 @@ There is one newInstance() method in the java.lang.reflect.Constructor class whi
 Constructor<Employee> constructor = Employee.class.getConstructor();
 Employee emp3 = constructor.newInstance();
 ````
+
+#### System.out.println()
+
+System is a final class in the java.lang package.
+
+out is a static member of the System class, and is an instance of java.io.PrintStream.
+
+println is a method of java.io.PrintStream. This method is overloaded to print message to output destination, which is typically a console or file.
+
+#### 
